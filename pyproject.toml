@@ -3,7 +3,7 @@ name = "bootstrap-python-package"
 dynamic = ["version"]
 description = "A nice package meant to achieve world domination!"
 authors = [{ name = "Federico Busetti", email = "729029+febus982@users.noreply.github.com" }]
-requires-python = ">=3.9,<3.14"
+requires-python = ">=3.11,<3.16"
 readme = "README.md"
 license = "MIT"
 classifiers = [
@@ -16,11 +16,11 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Typing :: Typed",
 ]
 
@@ -84,7 +84,7 @@ exclude_also = [
 
 [tool.mypy]
 files = "bootstrap_python_package"
-python_version = "3.9"
+python_version = "3.11"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -97,7 +97,7 @@ testpaths = [
 
 [tool.ruff]
 extend-exclude = ["docs", ".tox"]
-target-version = "py39"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
