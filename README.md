@@ -68,11 +68,24 @@ To release a new version, just create a new release and tag in the GitHub reposi
 * Build and deploy the python package to PyPI
 * Build and deploy a new version of the documentation to GitHub pages
 
-**IMPORTANT:** The default configuration requires the release name and the tag to follow
-the convention `vX.X.X` (semantic versioning preceded by lowercase `v`). It will publish
-the correct version on Pypi, omitting the `v` (ie. `v1.0.0` will publish `1.0.0`).
+**IMPORTANT:** The release tag must use one of these formats, and the GitHub "Set as a pre-release"
+option must match it. Anything else stops the release before the build.
 
-This format can be customized, refer to [uv-dynamic-versioning docs](https://github.com/ninoseki/uv-dynamic-versioning/tree/main).
+| Stage | Tag | PyPI version | "Set as a pre-release" |
+|---|---|---|---|
+| API still changing | `v1.0.0-alpha.1` | `1.0.0a1` | Yes |
+| API settling | `v1.0.0-beta.1` | `1.0.0b1` | Yes |
+| Final unless bugs appear | `v1.0.0-rc.1` | `1.0.0rc1` | Yes |
+| Final | `v1.0.0` | `1.0.0` | No |
+
+* Increase the last number for each new pre-release of the same stage, and tag it on a new commit.
+  PyPI versions can't be reused.
+* The final version needs its own new release. Removing the option from a pre-release publishes nothing.
+* Pre-releases don't update the documentation site.
+* To install the latest pre-release: `pip install --pre bootstrap-python-package`.
+
+This format can be customized: update the `validate` job in `workflows/release.yml` and refer to
+[uv-dynamic-versioning docs](https://github.com/ninoseki/uv-dynamic-versioning/tree/main).
 
 ## Commands for development
 
